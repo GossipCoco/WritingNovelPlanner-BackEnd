@@ -7,6 +7,8 @@ const http = require('http')
 const app = express();
 const helmet = require("helmet")
 const multer = require('multer');
+
+const SocketIOController = require('./app/Controllers/SocktIOController')
 const upload = multer();
 
 const corsOptions = {
@@ -45,4 +47,6 @@ app
     } else {
         console.log(`Server is running securely on port ${PORT}.`);
     }
+    SocketIOController(serv, corsOptions)
+    console.log(`Server is running on port ${PORT}.`);
 });
